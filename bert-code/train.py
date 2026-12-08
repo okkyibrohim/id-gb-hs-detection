@@ -14,9 +14,9 @@ import torch
 from sklearn.metrics import f1_score
 from torch.utils.data import DataLoader
 from tqdm import tqdm
-from transformers import AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding, set_seed
+from transformers import AutoModelForSequenceClassification, DataCollatorWithPadding, set_seed
 
-from common import ID2LABEL, LABEL2ID, get_device, load_config, make_dataset, read_csv
+from common import ID2LABEL, LABEL2ID, get_device, load_config, load_tokenizer, make_dataset, read_csv
 
 
 def run_epoch(model, loader, device, optimizer=None, max_norm=10):
@@ -50,7 +50,7 @@ def train(config):
     if output_path.exists():
         raise FileExistsError(f'{output_path} sudah ada, hapus atau ganti output_path')
 
-    tokenizer = AutoTokenizer.from_pretrained(config['model'])
+    tokenizer = load_tokenizer(config['model'], config)
     model = AutoModelForSequenceClassification.from_pretrained(
         config['model'], num_labels=len(ID2LABEL), id2label=ID2LABEL, label2id=LABEL2ID
     ).to(device)

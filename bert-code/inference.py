@@ -13,9 +13,9 @@ import torch
 from sklearn.metrics import classification_report
 from torch.utils.data import DataLoader
 from tqdm import tqdm
-from transformers import AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding
+from transformers import AutoModelForSequenceClassification, DataCollatorWithPadding
 
-from common import ID2LABEL, LABELS, get_device, load_config, make_dataset, read_csv
+from common import ID2LABEL, LABELS, get_device, load_config, load_tokenizer, make_dataset, read_csv
 
 
 def predict(config):
@@ -23,7 +23,7 @@ def predict(config):
     output_path = Path(config['output_path'])
     model_path = output_path / 'best_model'
 
-    tokenizer = AutoTokenizer.from_pretrained(model_path)
+    tokenizer = load_tokenizer(model_path, config)
     model = AutoModelForSequenceClassification.from_pretrained(model_path).to(device).eval()
 
     df = read_csv(config['data']['test'])
