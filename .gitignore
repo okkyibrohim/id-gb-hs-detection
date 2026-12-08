@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Data penelitian (berisi teks tweet asli dan author_id), jangan dikomit
+data_private/
+example_data/output/
+
+# Model hasil training (besar). predictions.csv boleh dikomit.
+result/*/best_model/

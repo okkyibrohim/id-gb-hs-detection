@@ -1,0 +1,17 @@
+{
+  "model": "indolem/indobert-base-uncased",
+  "data": {
+    "train": "dataset/train.csv",
+    "validation": "dataset/validation.csv",
+    "test": "dataset/test.csv"
+  },
+  "output_path": "result/indobert",
+  "gpu": 0,
+  "batch_size": 30,
+  "learning_rate": 0.00005,
+  "epoch": 20,
+  "early_stop": 5,
+  "max_length": 128,
+  "max_norm": 10,
+  "seed": 42
+}
