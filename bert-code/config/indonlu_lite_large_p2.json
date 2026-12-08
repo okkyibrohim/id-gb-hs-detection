@@ -1,0 +1,18 @@
+{
+  "model": "indobenchmark/indobert-lite-large-p2",
+  "tokenizer": "bert",
+  "data": {
+    "train": "dataset/train.csv",
+    "validation": "dataset/validation.csv",
+    "test": "dataset/test.csv"
+  },
+  "output_path": "result/indonlu_lite_large_p2",
+  "gpu": 0,
+  "batch_size": 16,
+  "learning_rate": 0.00001,
+  "epoch": 25,
+  "early_stop": 12,
+  "max_length": 128,
+  "max_norm": 10,
+  "seed": 42
+}
